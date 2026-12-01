@@ -1,0 +1,4 @@
+interface:
+  display_name: "duo 跨智能体讨论与审查"
+  short_description: "与 Claude Code 或其他 Codex 会话讨论方案、审查指定文件并回收关联回复"
+  default_prompt: "使用 $duo，先写我的独立分析，再请 Claude Code 对指定项目进行两轮讨论并汇报分歧。"

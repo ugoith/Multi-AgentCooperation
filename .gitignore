@@ -1,0 +1,5 @@
+node_modules/
+.duo.json
+*.tmp
+coverage/
+.DS_Store
