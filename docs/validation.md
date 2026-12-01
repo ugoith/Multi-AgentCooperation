@@ -21,9 +21,13 @@
 | live 审查问题修复 | 核心集成方报告已修复 | MCP 配置 regex、回显模板拒绝、长贡献文件引用、PreToolUse 目标/内容/重复保护、无效块记录后继续等候、每轮 deadline；本切片核对源码，不重复发起模型调用 |
 | 新增运行记录与进程边界 | 测试通过，边界已记录 | 超时/取消有界返回；PID+创建身份核验；继承管道孙进程与共享gateway排除的10项测试通过。Windows轮询仍可能漏掉首次采样前已退出的包装器后代，不能保证清理未记录后代 |
 | new/fork 只读与 MCP 禁用 | 部分验证，边界待验收 | 真实 new/fork 成功不等于完全证明权限边界；配置 MCP 禁用已由核心修正并通过测试，仍需实际工具边界 smoke |
-| 最终目录正式安装 | 待源码合并 | 应从最终 D:\Multi-AgentCooperation 运行 installer；本切片检查时该目录尚缺 bin/duo.mjs、scripts 与 skills，未把临时 worktree 注册为正式安装 |
+| 最终目录正式安装 | 已通过 | 源码已从 codex/duo-live 快进合并到 D:\Multi-AgentCooperation/main；正式 installer 配置两侧全局 skill 与 USER PATH，安装后 doctor 与活跃 Claude 主题检索通过 |
 
 Codex 冻结文本审查真实通过：run `2026-12-01T03-34-36-996Z-c7e79946`，通过 stdin 读取内联 manifest、规则与 protocol 源码并返回具体发现，无需成功启动沙箱 shell。审查指出占位黑名单覆盖有限，已补充常见包裹占位拒绝；相关协议测试复跑通过。
+
+正式配置：Codex `gpt-6.1-sol/high`，Claude `claude-opus-5-5[1m]/high`。live 模式继承目标设置；Claude relay 使用 low，不能据此声称目标会话思考深度为 high。配置、原始对话和运行材料只保存本机，不进入源码仓库。
+
+Windows 进程清理是采样记录后核验 PID 与创建时间；如果包装器在首次采样前退出，未记录后代可能无法清除，但超时会有界拒绝。此限制不以“全部测试通过”掩盖。Codex Desktop live 走宿主消息工具；当前环境中 standalone CLI daemon live 尚未验收，不将宿主通道成功记作该通道成功。
 
 live smoke 需保存目标选择、计划、预算、runId 和真实状态。Claude relay 每轮多一次模型调用，两轮预算 4。禁止将用户/工具回显当 peer 回答；派发后超时不重发，resume 只能收取已派发请求；部分回收须展示剩余轮数，不自动补轮。未授权时不进行真实模型调用。
 
